@@ -44,35 +44,35 @@ finger_dict = {
 }
 
 arm_dict = {
-    "右肩": ["CC_Base_R_Clavicle", "cf_s_shoulder02_R", "cf_J_Shoulder02_s_R", "mixamorig:RightShoulder", "ValveBiped.Bip01_R_Clavicle", "bip_collar_R", "SK_R_Shoulder", "cf_d_shoulder_R", "cf_j_shoulder_R", "RightShoulder"],
-    "右腕": ["CC_Base_R_Upperarm", "CC_Base_R_UpperarmTwist01", "CC_Base_R_UpperarmTwist02", "cf_s_arm01_R", "cf_s_arm02_R", "cf_s_arm03_R", "cf_J_ArmUp01_s_R", "mixamorig:RightArm", "ValveBiped.Bip01_R_UpperArm", "bip_upperArm_R", "SK_R_Arm", "RightArm"],
-    "右ひじ": ["CC_Base_R_Forearm", "CC_Base_R_ForearmTwist01", "CC_Base_R_ElbowShareBone", "cf_s_forearm01_R", "cf_s_wrist_R", "cf_s_forearm02_R", "cf_J_ArmLow01_s_R", "mixamorig:RightForeArm", "ValveBiped.Bip01_R_Forearm", "bip_lowerArm_R", "SK_R_ForeArm", "RightForeArm"],
-    "右手首": ["CC_Base_R_Hand", "cf_s_hand_R", "cf_d_hand_R", "cf_J_Hand_s_R", "mixamorig:RightHand", "ValveBiped.Bip01_R_Hand", "bip_hand_R", "SK_R_Hand", "RightHand"],
-    "左肩": ["CC_Base_L_Clavicle", "cf_s_shoulder02_L", "cf_J_Shoulder02_s_L", "mixamorig:LeftShoulder", "ValveBiped.Bip01_L_Clavicle", "bip_collar_L", "SK_L_Shoulder", "cf_d_shoulder_L", "cf_j_shoulder_L", "LeftShoulder"],
-    "左腕": ["CC_Base_L_Upperarm", "CC_Base_L_UpperarmTwist01", "CC_Base_L_UpperarmTwist02", "cf_s_arm01_L", "cf_s_arm02_L", "cf_s_arm03_L", "cf_J_ArmUp01_s_L", "mixamorig:LeftArm", "ValveBiped.Bip01_L_UpperArm", "bip_upperArm_L", "SK_L_Arm", "LeftArm"],
-    "左ひじ": ["CC_Base_L_Forearm", "CC_Base_L_ForearmTwist01", "CC_Base_L_ElbowShareBone", "cf_s_forearm01_L", "cf_s_wrist_L", "cf_s_forearm02_L", "cf_J_ArmLow01_s_L", "mixamorig:LeftForeArm", "ValveBiped.Bip01_L_Forearm", "bip_lowerArm_L", "SK_L_ForeArm", "LeftForeArm"],
-    "左手首": ["CC_Base_L_Hand", "cf_s_hand_L", "cf_d_hand_L", "cf_J_Hand_s_L", "mixamorig:LeftHand", "ValveBiped.Bip01_L_Hand", "bip_hand_L", "SK_L_Hand", "LeftHand"],
+    "右肩": ["CC_Base_R_Clavicle", "cf_s_shoulder02_R", "cf_J_Shoulder02_s_R", "mixamorig:RightShoulder", "ValveBiped.Bip01_R_Clavicle", "bip_collar_R", "SK_R_Shoulder", "cf_d_shoulder_R", "cf_j_shoulder_R", "RightShoulder","shoulder_ref.r","R_Clavicle"],
+    "右腕": ["CC_Base_R_Upperarm", "CC_Base_R_UpperarmTwist01", "CC_Base_R_UpperarmTwist02", "cf_s_arm01_R", "cf_s_arm02_R", "cf_s_arm03_R", "cf_J_ArmUp01_s_R", "mixamorig:RightArm", "ValveBiped.Bip01_R_UpperArm", "bip_upperArm_R", "SK_R_Arm", "RightArm","arm_ref.r","R_Upperarm"],
+    "右ひじ": ["CC_Base_R_Forearm", "CC_Base_R_ForearmTwist01", "CC_Base_R_ElbowShareBone", "cf_s_forearm01_R", "cf_s_wrist_R", "cf_s_forearm02_R", "cf_J_ArmLow01_s_R", "mixamorig:RightForeArm", "ValveBiped.Bip01_R_Forearm", "bip_lowerArm_R", "SK_R_ForeArm", "RightForeArm","forearm_ref.r","R_Forearm"],
+    "右手首": ["CC_Base_R_Hand", "cf_s_hand_R", "cf_d_hand_R", "cf_J_Hand_s_R", "mixamorig:RightHand", "ValveBiped.Bip01_R_Hand", "bip_hand_R", "SK_R_Hand", "RightHand","hand_ref.r","R_Hand"],
+    "左肩": ["CC_Base_L_Clavicle", "cf_s_shoulder02_L", "cf_J_Shoulder02_s_L", "mixamorig:LeftShoulder", "ValveBiped.Bip01_L_Clavicle", "bip_collar_L", "SK_L_Shoulder", "cf_d_shoulder_L", "cf_j_shoulder_L", "LeftShoulder","shoulder_ref.l","L_Clavicle"],
+    "左腕": ["CC_Base_L_Upperarm", "CC_Base_L_UpperarmTwist01", "CC_Base_L_UpperarmTwist02", "cf_s_arm01_L", "cf_s_arm02_L", "cf_s_arm03_L", "cf_J_ArmUp01_s_L", "mixamorig:LeftArm", "ValveBiped.Bip01_L_UpperArm", "bip_upperArm_L", "SK_L_Arm", "LeftArm","arm_ref.l","L_Upperarm"],
+    "左ひじ": ["CC_Base_L_Forearm", "CC_Base_L_ForearmTwist01", "CC_Base_L_ElbowShareBone", "cf_s_forearm01_L", "cf_s_wrist_L", "cf_s_forearm02_L", "cf_J_ArmLow01_s_L", "mixamorig:LeftForeArm", "ValveBiped.Bip01_L_Forearm", "bip_lowerArm_L", "SK_L_ForeArm", "LeftForeArm","forearm_ref.l","L_Forearm"],
+    "左手首": ["CC_Base_L_Hand", "cf_s_hand_L", "cf_d_hand_L", "cf_J_Hand_s_L", "mixamorig:LeftHand", "ValveBiped.Bip01_L_Hand", "bip_hand_L", "SK_L_Hand", "LeftHand","hand_ref.l","L_Hand"],
 }
 
 leg_dict = {
-    "右足": ["CC_Base_R_Thigh", "cf_s_thigh01_R", "cf_s_thigh02_R", "cf_s_thigh03_R", "cf_J_LegUp01_s_R", "mixamorig:RightUpLeg", "ValveBiped.Bip01_R_Thigh", "bip_hip_R", "SK_R_UpLeg", "RightUpLeg"],
-    "右ひざ": ["CC_Base_R_Calf", "CC_Base_R_CalfTwist01", "CC_Base_R_KneeShareBone", "cf_s_leg01_R", "cf_s_leg02_R", "cf_s_leg03_R", "cf_J_LegLow01_s_R", "mixamorig:RightLeg", "ValveBiped.Bip01_R_Calf", "bip_knee_R", "SK_R_Leg", "RightLeg"],
-    "右足首": ["CC_Base_R_Foot", "cf_J_Foot02_R", "mixamorig:RightFoot", "ValveBiped.Bip01_R_Foot", "bip_foot_R", "SK_R_Foot", "RightFoot"],
-    "右つま先": ["CC_Base_R_ToeBase", "cf_J_Toes01_R", "mixamorig:RightToeBase", "ValveBiped.Bip01_R_Toe0", "bip_toe_R", "SK_R_Toes", "RightToeBase"],
-    "左足": ["CC_Base_L_Thigh", "cf_J_LegUp01_s_L", "mixamorig:LeftUpLeg", "ValveBiped.Bip01_L_Thigh", "bip_hip_L", "SK_L_UpLeg", "LeftUpLeg"],
-    "左ひざ": ["CC_Base_L_Calf", "CC_Base_L_CalfTwist01", "CC_Base_L_KneeShareBone", "cf_J_LegLow01_s_L", "mixamorig:LeftLeg", "ValveBiped.Bip01_L_Calf", "bip_knee_L", "SK_L_Leg", "LeftLeg"],
-    "左足首": ["CC_Base_L_Foot", "cf_J_Foot02_L", "mixamorig:LeftFoot", "ValveBiped.Bip01_L_Foot", "bip_foot_L", "SK_L_Foot", "LeftFoot"],
-    "左つま先": ["CC_Base_L_ToeBase", "cf_J_Toes01_L", "mixamorig:LeftToeBase", "ValveBiped.Bip01_L_Toe0", "bip_toe_L", "SK_L_Toes", "LeftToeBase"],
+    "右足": ["CC_Base_R_Thigh", "cf_s_thigh01_R", "cf_s_thigh02_R", "cf_s_thigh03_R", "cf_J_LegUp01_s_R", "mixamorig:RightUpLeg", "ValveBiped.Bip01_R_Thigh", "bip_hip_R", "SK_R_UpLeg", "RightUpLeg","thigh_ref.r","R_Thigh"],
+    "右ひざ": ["CC_Base_R_Calf", "CC_Base_R_CalfTwist01", "CC_Base_R_KneeShareBone", "cf_s_leg01_R", "cf_s_leg02_R", "cf_s_leg03_R", "cf_J_LegLow01_s_R", "mixamorig:RightLeg", "ValveBiped.Bip01_R_Calf", "bip_knee_R", "SK_R_Leg", "RightLeg","leg_ref.r","R_Calf"],
+    "右足首": ["CC_Base_R_Foot", "cf_J_Foot02_R", "mixamorig:RightFoot", "ValveBiped.Bip01_R_Foot", "bip_foot_R", "SK_R_Foot", "RightFoot","foot_ref.r","R_Foot"],
+    "右つま先": ["CC_Base_R_ToeBase", "cf_J_Toes01_R", "mixamorig:RightToeBase", "ValveBiped.Bip01_R_Toe0", "bip_toe_R", "SK_R_Toes", "RightToeBase","toes_ref.r","R_ToeBase"],
+    "左足": ["CC_Base_L_Thigh", "cf_J_LegUp01_s_L", "mixamorig:LeftUpLeg", "ValveBiped.Bip01_L_Thigh", "bip_hip_L", "SK_L_UpLeg", "LeftUpLeg","thigh_ref.l","L_Thigh"],
+    "左ひざ": ["CC_Base_L_Calf", "CC_Base_L_CalfTwist01", "CC_Base_L_KneeShareBone", "cf_J_LegLow01_s_L", "mixamorig:LeftLeg", "ValveBiped.Bip01_L_Calf", "bip_knee_L", "SK_L_Leg", "LeftLeg","leg_ref.l","L_Calf"],
+    "左足首": ["CC_Base_L_Foot", "cf_J_Foot02_L", "mixamorig:LeftFoot", "ValveBiped.Bip01_L_Foot", "bip_foot_L", "SK_L_Foot", "LeftFoot","foot_ref.l","L_Foot"],
+    "左つま先": ["CC_Base_L_ToeBase", "cf_J_Toes01_L", "mixamorig:LeftToeBase", "ValveBiped.Bip01_L_Toe0", "bip_toe_L", "SK_L_Toes", "LeftToeBase","toes_ref.l","L_ToeBase"],
 }
 
 body_dict = {
-    "腰": ["CC_Base_Hip", "CC_Base_Pelvis", "cf_s_waist02", "cf_J_Kosi01_s", "mixamorig:Hips", "ValveBiped.Bip01_Pelvis", "bip_pelvis", "SK_Hips", "Hips"],
-    "下半身": ["cf_s_waist02", "cf_J_Kosi01_s", "ValveBiped.Bip01_Spine", "bip_spine_0"],
-    "上半身": ["CC_Base_Waist", "cf_s_waist01", "mixamorig:Spine", "ValveBiped.Bip01_Spine1", "bip_spine_1", "SK_Spine01", "cf_J_Spine01_s", "Spine"],
-    "上半身2": ["CC_Base_Spine02", "mixamorig:Spine2", "cf_s_spine03", "cf_J_Spine03_s", "Spine2"],
-    "上半身3": ["CC_Base_Spine01", "mixamorig:Spine1", "ValveBiped.Bip01_Spine2", "bip_spine_2", "SK_Spine02", "cf_s_spine02", "cf_J_Spine02_s", "Spine1"],
-    "首": ["CC_Base_NeckTwist01", "CC_Base_NeckTwist02", "mixamorig:Neck", "ValveBiped.Bip01_Spine4", "bip_spine_3", "ValveBiped.Bip01_Neck1", "bip_neck", "SK_Neck", "cf_s_neck", "cf_J_Neck_s", "Neck"],
-    "頭": ["CC_Base_Head", "CC_Base_FacialBone", "mixamorig:Head", "ValveBiped.Bip01_Head1", "bip_head", "SK_Head", "cf_s_head", "cf_J_Head_s", "Head"],
+    "腰": ["CC_Base_Hip", "CC_Base_Pelvis", "cf_s_waist02", "cf_J_Kosi01_s", "mixamorig:Hips", "ValveBiped.Bip01_Pelvis", "bip_pelvis", "SK_Hips", "Spine","spine_01_ref.x","Hip"],
+    "下半身": ["cf_s_waist02", "cf_J_Kosi01_s", "ValveBiped.Bip01_Spine", "bip_spine_0", "Hips","root_ref.x","Pelvis"],
+    "上半身": ["CC_Base_Waist", "cf_s_waist01", "mixamorig:Spine", "ValveBiped.Bip01_Spine1", "bip_spine_1", "SK_Spine01", "cf_J_Spine01_s", "Spine1","spine_02_ref.x","Waist"],
+    "上半身2": ["CC_Base_Spine02", "mixamorig:Spine2", "cf_s_spine03", "cf_J_Spine03_s", "Spine2","spine_03_ref.x","Spine02"],
+    "上半身1": ["CC_Base_Spine01", "mixamorig:Spine1", "ValveBiped.Bip01_Spine2", "bip_spine_2", "SK_Spine02", "cf_s_spine02", "cf_J_Spine02_s","Spine01"],
+    "首": ["CC_Base_NeckTwist01", "CC_Base_NeckTwist02", "mixamorig:Neck", "ValveBiped.Bip01_Spine4", "bip_spine_3", "ValveBiped.Bip01_Neck1", "bip_neck", "SK_Neck", "cf_s_neck", "cf_J_Neck_s", "Neck","neck_ref.x","NeckTwist01"],
+    "頭": ["CC_Base_Head", "CC_Base_FacialBone", "mixamorig:Head", "ValveBiped.Bip01_Head1", "bip_head", "SK_Head", "cf_s_head", "cf_J_Head_s", "Head","head_ref.x",""],
 }
 
 

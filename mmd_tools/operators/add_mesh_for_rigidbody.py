@@ -9,6 +9,44 @@ class AddMeshForRigidbodyOperator(bpy.types.Operator):
     bl_description = "Create a mesh with the same size and transform as the selected rigid body"
     bl_options = {"REGISTER", "UNDO"}
 
+    weight_ratio: bpy.props.FloatProperty(
+        name="Weight Ratio",
+        description="Weight ratio for the rigid body's bone. If < 0.999, uses BDEF2 with bone[0] getting (1 - weight_ratio)",
+        default=0.9,
+        min=0.0,
+        max=1.0,
+        subtype='FACTOR'
+    )
+
+    capsule_cylinder_only: bpy.props.BoolProperty(
+        name="Capsule Cylinder Only",
+        description="For capsule shapes, only create the cylinder part without the top and bottom spheres",
+        default=False
+    )
+
+    cylinder_vertices: bpy.props.IntProperty(
+        name="Cylinder Vertices",
+        description="Number of vertices around the cylinder circumference",
+        default=32,
+        min=3,
+        max=256
+    )
+
+    cylinder_depth_segments: bpy.props.IntProperty(
+        name="Cylinder Depth Segments",
+        description="Number of subdivisions along the cylinder height (Y axis)",
+        default=1,
+        min=1,
+        max=256
+    )
+
+    material_index: bpy.props.IntProperty(
+        name="Material Index",
+        description="Index of the material to assign to the generated mesh (0 = first material)",
+        default=0,
+        min=0
+    )
+
     def execute(self, context):
         obj = context.active_object
         if not obj or obj.mmd_type != "RIGID_BODY":
@@ -50,31 +88,40 @@ class AddMeshForRigidbodyOperator(bpy.types.Operator):
             radius = size.x
             height = max(size.z, size.y)
             # Cylinder
-            bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=height , location=obj.location)
+            bpy.ops.mesh.primitive_cylinder_add(radius=radius, depth=height, vertices=self.cylinder_vertices, location=obj.location)
             mesh_obj = context.active_object
             mesh_obj.name = name
+            
+            # Add depth segments if requested
+            if self.cylinder_depth_segments > 1:
+                bpy.context.view_layer.objects.active = mesh_obj
+                bpy.ops.object.mode_set(mode='EDIT')
+                bpy.ops.mesh.select_all(action='SELECT')
+                bpy.ops.mesh.subdivide(number_cuts=self.cylinder_depth_segments - 1)
+                bpy.ops.object.mode_set(mode='OBJECT')
 
-            # Top sphere
-            top_loc = obj.location.copy()
-            top_loc.z += (height ) / 2
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=top_loc)
-            top_sphere = context.active_object
-            top_sphere.name = name + "_top"
+            if not self.capsule_cylinder_only:
+                # Top sphere
+                top_loc = obj.location.copy()
+                top_loc.z += (height ) / 2
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=top_loc)
+                top_sphere = context.active_object
+                top_sphere.name = name + "_top"
 
-            # Bottom sphere
-            bottom_loc = obj.location.copy()
-            bottom_loc.z -= (height ) / 2
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=bottom_loc)
-            bottom_sphere = context.active_object
-            bottom_sphere.name = name + "_bottom"
+                # Bottom sphere
+                bottom_loc = obj.location.copy()
+                bottom_loc.z -= (height ) / 2
+                bpy.ops.mesh.primitive_uv_sphere_add(radius=radius, location=bottom_loc)
+                bottom_sphere = context.active_object
+                bottom_sphere.name = name + "_bottom"
 
-            # Join all parts into one mesh
-            bpy.ops.object.select_all(action='DESELECT')
-            mesh_obj.select_set(True)
-            top_sphere.select_set(True)
-            bottom_sphere.select_set(True)
-            context.view_layer.objects.active = mesh_obj
-            bpy.ops.object.join()
+                # Join all parts into one mesh
+                bpy.ops.object.select_all(action='DESELECT')
+                mesh_obj.select_set(True)
+                top_sphere.select_set(True)
+                bottom_sphere.select_set(True)
+                context.view_layer.objects.active = mesh_obj
+                bpy.ops.object.join()
         else:
             self.report({'ERROR'}, f"Unsupported shape: {shape}")
             return {'CANCELLED'}
@@ -85,6 +132,16 @@ class AddMeshForRigidbodyOperator(bpy.types.Operator):
             mesh_obj.show_transparent = True
             mesh_obj.hide_render = False
             
+            # Assign material to the mesh
+            if bpy.data.materials:
+                materials = list(bpy.data.materials)
+                if 0 <= self.material_index < len(materials):
+                    material = materials[self.material_index]
+                    if mesh_obj.data.materials:
+                        mesh_obj.data.materials[0] = material
+                    else:
+                        mesh_obj.data.materials.append(material)
+            
             # Bind mesh to the bone of the rigid body
             bone_name = obj.mmd_rigid.bone
             root = FnModel.find_root_object(obj)
@@ -94,12 +151,30 @@ class AddMeshForRigidbodyOperator(bpy.types.Operator):
                 if root:
                     armature_obj = FnModel.find_armature_object(root)
                     if armature_obj and bone_name in armature_obj.data.bones:
-                        # Create vertex group with bone name
-                        vertex_group = mesh_obj.vertex_groups.new(name=bone_name)
-                        # Add all vertices to the vertex group with full weight
                         vertex_indices = [v.index for v in mesh_obj.data.vertices]
-                        if vertex_indices:
-                            vertex_group.add(vertex_indices, 1.0, 'REPLACE')
+                        
+                        if self.weight_ratio < 0.999:
+                            # BDEF2: Use two bones with weighted ratio
+                            # Get the first bone (bone[0]) from the armature
+                            bone_names = [b.name for b in armature_obj.data.bones]
+                            if bone_names:
+                                first_bone_name = bone_names[0]
+                                
+                                # Create vertex group for rigid body's bone
+                                vertex_group = mesh_obj.vertex_groups.new(name=bone_name)
+                                if vertex_indices:
+                                    vertex_group.add(vertex_indices, self.weight_ratio, 'REPLACE')
+                                
+                                # Create vertex group for bone[0] with remaining weight
+                                if first_bone_name != bone_name:
+                                    vertex_group_0 = mesh_obj.vertex_groups.new(name=first_bone_name)
+                                    if vertex_indices:
+                                        vertex_group_0.add(vertex_indices, 1.0 - self.weight_ratio, 'REPLACE')
+                        else:
+                            # Single bone with full weight
+                            vertex_group = mesh_obj.vertex_groups.new(name=bone_name)
+                            if vertex_indices:
+                                vertex_group.add(vertex_indices, 1.0, 'REPLACE')
                         
                         # Create armature modifier if it doesn't exist
                         arm_mod = None
